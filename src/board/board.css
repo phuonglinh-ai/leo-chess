@@ -1,0 +1,191 @@
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  /* Ô a1 luôn tối, dù nhìn từ bên nào */
+  background: conic-gradient(var(--square-dark) 25%, var(--square-light) 0 50%, var(--square-dark) 0 75%, var(--square-light) 0)
+    0 0 / 25% 25%;
+  overflow: hidden;
+  user-select: none;
+}
+.board-under,
+.board-over,
+.board-squares {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.board-over {
+  pointer-events: none;
+}
+.board-squares {
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+}
+.square {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 4%;
+  border: 0;
+  background: none;
+  color: var(--signal-ink);
+  cursor: default;
+}
+.square--movable,
+.square--target {
+  cursor: pointer;
+}
+/* Kéo quân thì trang không cuộn theo; chạm vào ô khác vẫn cuộn được trang */
+.square--movable {
+  touch-action: none;
+}
+.square--dragging,
+.square--sliding {
+  z-index: 2;
+}
+.square--dragging {
+  cursor: grabbing;
+}
+.square-piece {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.square-piece svg {
+  pointer-events: none;
+}
+.square--dark {
+  color: var(--signal-bright);
+}
+.square:focus-visible {
+  outline: 3px solid var(--signal-ink);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--signal-bright);
+}
+.coord {
+  position: absolute;
+  font: 700 clamp(9px, 1.6vw, 13px) / 1 var(--font-body);
+}
+.coord--rank {
+  top: 2px;
+  left: 2px;
+}
+.coord--file {
+  right: 1px;
+  bottom: 1px;
+}
+
+.piece {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.piece-body {
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+.piece-detail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+.piece--w .piece-body {
+  fill: var(--piece-white);
+  stroke: var(--piece-black);
+}
+.piece--w .piece-detail {
+  stroke: var(--piece-black);
+}
+.piece--b .piece-body {
+  fill: var(--piece-black);
+  stroke: var(--piece-white);
+  stroke-width: 2.5;
+}
+.piece--b .piece-detail {
+  stroke: var(--piece-black-line);
+}
+
+.mark-selected-fill {
+  fill: var(--signal-gold);
+}
+.mark-selected-outer,
+.mark-selected-inner {
+  fill: none;
+  stroke: var(--signal-ink);
+  stroke-width: 8;
+}
+.mark-selected-inner {
+  stroke: var(--signal-bright);
+}
+.mark-move {
+  fill: var(--signal-ink);
+  stroke: var(--signal-bright);
+  stroke-width: 5;
+}
+.mark-capture-under,
+.mark-capture {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 15;
+}
+.mark-capture {
+  stroke: var(--signal-ink);
+  stroke-width: 8;
+}
+.mark-last-under,
+.mark-last {
+  fill: none;
+  stroke: var(--signal-ink);
+  stroke-width: 12;
+}
+.mark-last {
+  stroke: var(--signal-gold);
+  stroke-width: 6;
+}
+.mark-check {
+  fill: var(--signal-check);
+  stroke: var(--signal-bright);
+  stroke-width: 4;
+}
+.mark-check-label rect {
+  fill: var(--signal-check);
+  stroke: var(--signal-bright);
+  stroke-width: 3;
+}
+.mark-check-label text {
+  fill: var(--signal-bright);
+  font: 800 26px var(--font-body);
+  text-anchor: middle;
+}
+.mark-hint {
+  fill: var(--signal-ink);
+  stroke: var(--signal-bright);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.mark-hint-piece-under,
+.mark-hint-piece {
+  fill: none;
+  stroke: var(--signal-ink);
+  stroke-width: 14;
+}
+.mark-hint-piece {
+  stroke: var(--signal-bright);
+  stroke-width: 7;
+  stroke-dasharray: 22 12;
+}
+.mark-danger path {
+  fill: var(--signal-check);
+  stroke: var(--signal-bright);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.mark-danger .mark-danger-sign {
+  stroke-width: 4;
+  stroke-linecap: round;
+}

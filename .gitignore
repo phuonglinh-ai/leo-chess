@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.local
+# Do scripts/copy-assets.mjs chép từ node_modules
+public/engine/
+public/licenses/

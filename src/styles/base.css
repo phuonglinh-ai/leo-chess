@@ -1,0 +1,88 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--size-body) / 1.5 var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 850;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h2 {
+  font-size: var(--size-h2);
+}
+h3 {
+  font-size: var(--size-h3);
+}
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--touch);
+  padding: 0.5rem 1.125rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: 700 var(--size-body) / 1.2 var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+.button:hover {
+  border-color: var(--primary);
+}
+.button:active {
+  transform: translateY(2px);
+}
+.button:disabled {
+  border-style: dashed;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+.button--primary {
+  min-height: 56px;
+  padding-inline: 1.75rem;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: 850 1.25rem / 1.2 var(--font-title);
+}
+.button--primary:hover {
+  border-color: var(--text);
+}
+.button svg {
+  width: 1.375em;
+  height: 1.375em;
+  flex: none;
+}

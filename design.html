@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Trang mẫu giao diện: Leo Chess</title>
+    <!-- Trang để duyệt giao diện, chỉ mở được khi chạy npm run dev, không nằm trong bản build. -->
+    <script type="module" src="/src/design/main.ts"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand"><span data-art="glyph"></span>Leo Chess</span>
+      <div class="segmented" role="group" aria-label="Nền giao diện">
+        <button type="button" data-theme-choice="dark" aria-pressed="true">Nền tối</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Nền sáng</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-sky" data-art="constellation"></div>
+        <div class="hero-lion" data-art="lion"></div>
+        <div class="hero-copy">
+          <h1>Leo Chess</h1>
+          <p>Đấu với máy, giải thế cờ và phân tích ván ngay trong trình duyệt.</p>
+          <div class="actions">
+            <button type="button" class="button button--primary">Vào trận</button>
+            <button type="button" class="button">Giải thế cờ</button>
+            <button type="button" class="button">Phân tích</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="play">
+        <div class="play-board">
+          <div class="segmented segmented--wide" role="group" aria-label="Tín hiệu trên bàn cờ">
+            <button type="button" data-scene="select" aria-pressed="true">Chọn quân</button>
+            <button type="button" data-scene="hint" aria-pressed="false">Gợi ý</button>
+            <button type="button" data-scene="check" aria-pressed="false">Bị chiếu</button>
+          </div>
+          <div id="board" class="board-host"></div>
+        </div>
+        <div class="panel">
+          <div>
+            <h2 id="status" aria-live="polite"></h2>
+            <p id="status-detail" class="muted"></p>
+          </div>
+          <ol class="moves" id="moves"></ol>
+          <div class="actions">
+            <button type="button" class="button">Đi lại</button>
+            <button type="button" class="button">Lật bàn</button>
+            <button type="button" class="button">Xin thua</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Quân cờ</h2>
+        <p class="muted">Hàng trên là cỡ lớn. Hàng dưới là đúng 40px, cỡ nhỏ nhất trên điện thoại.</p>
+        <div class="pieces" id="pieces-large"></div>
+        <div class="pieces pieces--small" id="pieces-small"></div>
+      </section>
+
+      <section class="columns">
+        <div>
+          <h2>Mức độ khó</h2>
+          <ul class="levels">
+            <li><strong>Sư tử con</strong><span>Dễ, cho người mới biết đi quân</span></li>
+            <li><strong>Sư tử trẻ</strong><span>Trung bình, cho người chơi thường xuyên</span></li>
+            <li><strong>Thủ lĩnh</strong><span>Khó, cho người chơi khá</span></li>
+            <li><strong>Chúa sơn lâm</strong><span>Mạnh nhất, máy không giới hạn sức</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Đánh dấu nước đi</h2>
+          <ul class="verdicts">
+            <li><b class="verdict">?!</b><span><strong>Nước đi thiếu chính xác</strong>Ưu thế giảm nhẹ.</span></li>
+            <li><b class="verdict">?</b><span><strong>Sai lầm</strong>Ưu thế giảm rõ.</span></li>
+            <li><b class="verdict verdict--severe">??</b><span><strong>Sai lầm nghiêm trọng <i data-art="claw"></i></strong>Chỉ mức này có vết cào.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Nút</h2>
+        <div class="actions">
+          <button type="button" class="button button--primary"><span data-art="glyph"></span>Vào trận</button>
+          <button type="button" class="button">Nút phụ</button>
+          <button type="button" class="button" disabled>Đang khóa</button>
+        </div>
+      </section>
+
+      <section class="columns">
+        <div>
+          <h2>Chữ</h2>
+          <p class="specimen">Chiếu hết</p>
+          <h3>Nước đi thiếu chính xác</h3>
+          <p>Thế cờ hợp lệ. Nhập thành, phong cấp, bắt tốt qua đường.</p>
+          <p class="muted">Tiêu đề: Roboto Slab. Nội dung: phông có sẵn của máy.</p>
+        </div>
+        <div>
+          <h2>Màu</h2>
+          <ul class="swatches" id="swatches"></ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+/* Nguồn duy nhất cho màu, cỡ chữ, bo góc và thời lượng. Không viết mã màu ở nơi khác. */
+:root {
+  color-scheme: dark;
+
+  /* Nền tối (mặc định) */
+  --bg: #1f0d0a;
+  --surface: #36160f;
+  --text: #fff1d6;
+  --text-muted: #dcbf9c;
+  --line: #6b3524;
+  --primary: #f5a800;
+  --on-primary: #1f0d0a;
+  --danger: #ff8a70;
+
+  /* Sư tử: bờm ngoài lấy màu chủ đạo, bờm trong lấy màu còn lại */
+  --lion-mane: #f5a800;
+  --lion-mane-inner: #a3190f;
+
+  /* Dùng chung cho cả hai nền */
+  --lion-face: #ffe9bf;
+  --lion-face-shade: #f2cf8e;
+  --lion-ink: #1f0d0a;
+  --lion-eye: #f5a800;
+  --cub-fur: #f7bf5e;
+  --cub-cheek: #ee8a5a;
+  --square-light: #f2cf8e;
+  --square-dark: #a8512a;
+  --piece-white: #fff8e8;
+  --piece-black: #1f0d0a;
+  --piece-black-line: #f2cf8e;
+  --signal-ink: #1f0d0a;
+  --signal-bright: #fff8e8;
+  --signal-gold: #ffc53d;
+  --signal-check: #c8140a;
+
+  --font-title: 'Roboto Slab Variable', Rockwell, Georgia, serif;
+  --font-body: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --size-hero: clamp(2.75rem, 11vw, 6rem);
+  --size-h2: clamp(1.625rem, 5vw, 2.25rem);
+  --size-h3: 1.25rem;
+  --size-body: 1rem;
+  --size-small: 0.875rem;
+
+  --radius: 6px;
+  --radius-soft: 16px;
+  --touch: 44px;
+  --fast: 120ms;
+  --slow: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffe9bf;
+  --text: #2a110b;
+  --text-muted: #6b3a26;
+  --line: #d9a766;
+  --primary: #a3190f;
+  --on-primary: #ffffff;
+  --danger: #a3190f;
+  --lion-mane: #a3190f;
+  --lion-mane-inner: #f5a800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --slow: 0ms;
+  }
+}
