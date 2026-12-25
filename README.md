@@ -2,6 +2,8 @@
 
 Trang web chơi cờ vua bằng tiếng Việt, chạy hoàn toàn trong trình duyệt. Không cần tài khoản, không cần máy chủ.
 
+**Chơi ngay:** https://phuonglinh-ai.github.io/leo-chess/
+
 - **Đấu với máy:** sáu mức độ khó, từ cho bé mới học đến Stockfish không giới hạn sức.
 - **Cờ thế:** xếp quân tùy ý, nhập mã FEN, tự chơi, chơi với máy hoặc nhờ máy giải.
 - **Phân tích ván:** nhập PGN, biểu đồ ưu thế, đánh dấu sai lầm kèm nước nên đi.

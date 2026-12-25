@@ -2,7 +2,7 @@
 
 File này là đầu bài và hướng dẫn làm việc cho Claude Code. Đọc hết trước khi viết mã.
 
-Trạng thái: **đang ở Giai đoạn 5.** Mã nguồn đặt ở https://github.com/phuonglinh-ai/leo-chess, trang web chưa mở. Phải hỏi người dùng trước khi bật GitHub Pages, kết nối Vercel hay phát hành.
+Trạng thái: **đang ở Giai đoạn 5.** Trang chính thức https://phuonglinh-ai.github.io/leo-chess/ đã mở từ 2026-12-25, mã nguồn ở https://github.com/phuonglinh-ai/leo-chess. Còn lại: kết nối Vercel để xem trước, phải hỏi người dùng trước. Mọi thay đổi vào `main` sẽ tự công bố sau khi kiểm thử đạt.
 
 ## 1. Mục tiêu
 
@@ -165,7 +165,7 @@ Nếu Stockfish vẫn dừng, tự tạo lại worker và báo lỗi, không đ�
 - Chỉ công bố **một** địa chỉ chính thức. `localStorage` tách riêng theo tên miền, nên người chơi ở hai địa chỉ sẽ thấy hai bộ dữ liệu khác nhau.
 - Gói Vercel Hobby chỉ dành cho mục đích cá nhân, phi thương mại. Nếu dự án có thu tiền hoặc quảng cáo, phải dùng gói trả phí. Xem https://vercel.com/docs/limits/fair-use-guidelines
 - Không có khóa bí mật nào ở các giai đoạn hiện tại. Liên kết mã nguồn ở trang Giới thiệu lấy từ biến có sẵn của GitHub Actions và Vercel (`vite.config.ts`).
-- Cấu hình: `.github/workflows/ci.yml` (kiểm thử mọi pull request, công bố khi vào `main`), `vercel.json` (tắt triển khai nhánh `main` để chỉ có một địa chỉ chính thức). Cả hai **chưa chạy thật lần nào**.
+- Cấu hình: `.github/workflows/ci.yml` (kiểm thử mọi pull request, công bố khi vào `main`), `vercel.json` (tắt triển khai nhánh `main` để chỉ có một địa chỉ chính thức). GitHub Actions đã chạy thật, mất khoảng 4 phút; phần Vercel **chưa chạy thật lần nào**.
 - `npm run check:release` chặn công bố nếu thiếu giấy phép, máy cờ khác bản gốc, thiếu ghi nguồn hoặc thiếu liên kết mã nguồn.
 
 Hỏi người dùng trước khi: tạo kho GitHub, đẩy mã lên, chuyển kho sang công khai, kết nối Vercel, phát hành.
@@ -256,8 +256,9 @@ Làm lần lượt. Hết mỗi giai đoạn thì dừng, báo kết quả và c
 
 ### Giai đoạn 5: Công bố
 - [x] Xong toàn bộ danh sách ở mục 7.3.
-- [ ] GitHub Actions lên GitHub Pages, Vercel cho bản xem trước.
-- [ ] Kiểm tra bản chính thức: máy cờ chạy, các liên kết giấy phép và mã nguồn mở được.
+- [x] GitHub Actions lên GitHub Pages.
+- [ ] Vercel cho bản xem trước.
+- [x] Kiểm tra bản chính thức: máy cờ chạy, các liên kết giấy phép và mã nguồn mở được.
 
 Không công bố khi mục 7.3 còn việc chưa xong.
 
